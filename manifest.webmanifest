@@ -1,0 +1,12 @@
+{
+  "name": "هاوڕێی شەتر",
+  "short_name": "Chess Coach",
+  "description": "شیکردنەوەی یارییە تەواوبووەکانی شەتر بە Stockfish.",
+  "lang": "ckb",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1018",
+  "theme_color": "#10151f",
+  "icons": []
+}

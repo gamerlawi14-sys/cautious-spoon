@@ -1,0 +1,10 @@
+This project includes or loads open-source components under their own licenses:
+
+1) chess.js 1.4.0 — BSD 2-Clause License.
+   https://github.com/jhlywa/chess.js
+
+2) Stockfish.js 19.0.1 — GNU General Public License v3.0 (GPL-3.0).
+   https://github.com/nmrugg/stockfish.js
+   https://www.gnu.org/licenses/gpl-3.0.html
+
+The Stockfish.js engine is loaded as a separate, unmodified program from its published package and communicates with this app through the UCI protocol.

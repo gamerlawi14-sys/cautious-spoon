@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10151f" />
+  <meta name="description" content="هاوڕێی شەتر بۆ خوێندنەوە و شیکردنەوەی یارییە تەواوبووەکان." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <title>هاوڕێی شەتر</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♞</div>
+      <div class="brand-copy">
+        <h1>هاوڕێی شەتر</h1>
+        <p>خوێندنەوە و شیکردنەوەی یاری</p>
+      </div>
+      <span class="engine-pill"><i></i> Stockfish 19</span>
+    </header>
+
+    <section class="notice" role="note">
+      <strong>تەنها بۆ ڕاهێنان دوای یاری</strong>
+      <span>یاریی تەواوبوو بە PGN بهێنە ناوەوە. ئەم ئەپە شاشەی Chess.com ناخوێنێتەوە و لە کاتی پێشبڕکێدا جووڵە پێشنیار ناکات.</span>
+    </section>
+
+    <section class="import-card panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">هەنگاوی یەکەم</span>
+          <h2>یارییەکەت بهێنە ناوەوە</h2>
+        </div>
+        <span class="step-number">01</span>
+      </div>
+      <p class="helper">لە Chess.com یاریی تەواوبووەکەت وەک PGN هەناردە بکە، پاشان لێرە دایبنێ.</p>
+      <textarea id="pgnInput" spellcheck="false" placeholder='[Event "Online Game"]&#10;[White "Player"]&#10;[Black "Opponent"]&#10;&#10;1. e4 e5 2. Nf3 Nc6 ...'></textarea>
+      <div class="import-actions">
+        <label class="file-button" for="pgnFile">هەڵبژاردنی فایلی PGN <span>＋</span></label>
+        <input id="pgnFile" type="file" accept=".pgn,text/plain" hidden />
+        <button id="importBtn" class="primary-button">کردنەوەی یاری</button>
+      </div>
+      <div class="sample-row">
+        <button id="sampleBtn" class="text-button">بینینی نموونەی یاری</button>
+        <span id="importStatus" class="status-text" aria-live="polite">چاوەڕێی PGN ـە</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="board-panel panel">
+        <div class="game-meta">
+          <div>
+            <span class="eyebrow">پۆزیشەنی ئێستا</span>
+            <h2 id="positionLabel">سەرەتای یاری</h2>
+          </div>
+          <span id="turnBadge" class="turn-badge">سپێیەکان دەجووڵێن</span>
+        </div>
+        <div id="chessboard" class="chessboard" role="img" aria-label="تەختەی شەتر"></div>
+        <div class="board-footer">
+          <span id="fenLabel">FEN: ـــــ</span>
+          <button id="copyFenBtn" class="icon-button" title="کۆپیکردنی FEN" aria-label="کۆپیکردنی FEN">▢</button>
+        </div>
+        <div class="navigation">
+          <button id="firstBtn" class="nav-button" aria-label="یەکەم پۆزیشەن">|◀</button>
+          <button id="prevBtn" class="nav-button" aria-label="جووڵەی پێشوو">◀</button>
+          <div class="move-counter"><b id="plyCounter">0 / 0</b><span>جووڵە</span></div>
+          <button id="nextBtn" class="nav-button" aria-label="جووڵەی داهاتوو">▶</button>
+          <button id="lastBtn" class="nav-button" aria-label="کۆتایی یاری">▶|</button>
+        </div>
+      </div>
+
+      <div class="analysis-panel panel">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">هەنگاوی دووەم</span>
+            <h2>شیکردنەوەی Stockfish</h2>
+          </div>
+          <span class="step-number">02</span>
+        </div>
+        <div class="analysis-summary">
+          <div class="eval-gauge"><span id="evalText">—</span><small>هەڵسەنگاندن</small></div>
+          <div class="best-move-copy">
+            <span class="eyebrow">ئەنجامی پۆزیشەن</span>
+            <strong id="bestMove">هێشتا شیکاری نەکراوە</strong>
+            <p id="analysisDetail">پۆزیشەنێک لە یارییەکەت هەڵبژێرە و شیکاری بکە.</p>
+          </div>
+        </div>
+        <div class="engine-controls">
+          <label for="depthSelect">قووڵایی شیکردنەوە</label>
+          <select id="depthSelect">
+            <option value="12">12 · خێرا</option>
+            <option value="14" selected>14 · هاوسەنگ</option>
+            <option value="16">16 · قووڵتر</option>
+          </select>
+          <button id="analyzeBtn" class="primary-button" disabled>شیکردنەوەی پۆزیشەن</button>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="engineStatus" class="engine-status" aria-live="polite">ئەمەیەک PGN بهێنە ناوەوە بۆ دەستپێکردن.</div>
+        <div class="pv-block">
+          <div class="pv-heading"><span>ڕێڕەوی پێشنیارکراوی engine</span><span id="depthLabel">Depth —</span></div>
+          <div id="principalVariation" class="pv-line">—</div>
+        </div>
+        <p class="engine-note">Stockfish 19 Lite لەسەر ئامێرەکەت کار دەکات. ئەنجامەکان بۆ فێربوونن و پێویستە بە تێگەیشتن لە هۆکاری جووڵەکەیان بخوێنیتەوە.</p>
+      </div>
+    </section>
+
+    <section class="moves-panel panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">هەنگاوی سێیەم</span>
+          <h2>لیستی جووڵەکان</h2>
+        </div>
+        <span class="step-number">03</span>
+      </div>
+      <div id="gameInfo" class="game-info">هیچ یارییەک بارنەکراوە.</div>
+      <div id="moveList" class="move-list empty-list">دوای هێنانەناوی PGN، جووڵەکان لێرە دەردەکەون.</div>
+    </section>
+
+    <footer class="footer-note">
+      <span>هاوڕێی شەتر · پڕۆژەی سەربەخۆ</span>
+      <button id="resetBtn" class="text-button">پاککردنەوەی یاری</button>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
